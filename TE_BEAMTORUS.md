@@ -126,10 +126,6 @@ A ring-shaped beam that expands over time. The edges of the ring rotate so that 
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_beamtorus(Vector pos, float radius, 

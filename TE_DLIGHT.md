@@ -76,10 +76,6 @@ A spherical dynamic light that fades over time.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_dlight(Vector pos, uint8 radius=32, Color c=PURPLE, 

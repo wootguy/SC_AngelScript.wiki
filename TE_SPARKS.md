@@ -36,10 +36,6 @@ A flashing sprite combined with a small splash of tracers. Sound effect not incl
 
 </table>
 
-### [](#api-function)API Function
-
-    void CUtility::Sparks(const Vector& in vecPosition)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_sparks(Vector pos, 

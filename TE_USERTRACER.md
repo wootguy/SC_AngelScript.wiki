@@ -89,10 +89,6 @@ Only values 0-12 are allowed. The default color index is 4.</td>
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_usertracer(Vector pos, Vector dir, float speed=6000.0f, 

@@ -46,10 +46,6 @@ Applies a decal to a world surface. Uses texture indexes 256 to 511.
 
 </table>
 
-### [](#api-function)API Function
-
-    void CUtility::DecalTrace(TraceResult& in trace, int iDecalNumber)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_worlddecalhigh(Vector pos, string decal="{handi",

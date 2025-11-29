@@ -126,10 +126,6 @@ An additive sprite beam between two moving entities.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_beaments(CBaseEntity@ start, CBaseEntity@ end, 

@@ -36,10 +36,6 @@ A large field of red particles expanding slowly.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_lavasplash(Vector pos, 

@@ -107,10 +107,6 @@ Values < 10 have no effect.</td>
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_beamdisk(Vector pos, float radius, 

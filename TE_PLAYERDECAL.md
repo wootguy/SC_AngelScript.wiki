@@ -56,10 +56,6 @@ Applies a player's custom spray to a world or entity surface.
 
 </table>
 
-### [](#api-function)API Function
-
-    void CUtility::PlayerDecalTrace(TraceResult& in trace, int iPlayerNum, int iDecalNumber, const bool bIsCustom)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_playerdecal(Vector pos, CBasePlayer@ plr, CBaseEntity@ brushEnt=null,

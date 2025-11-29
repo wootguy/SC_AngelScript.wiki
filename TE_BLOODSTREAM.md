@@ -66,10 +66,6 @@ Ejects two streams of colored particles that fall to the ground. One stream is m
 
 </table>
 
-### [](#api-function)API Function
-
-    void CUtility::BloodStream(const Vector& in vecOrigin, const Vector& in vecDirection, int iColor, int iAmount)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_bloodstream(Vector pos, Vector dir, uint8 color=70, uint8 speed=64,

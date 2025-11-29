@@ -126,10 +126,6 @@ A ring-shaped beam that expands over time. The orientation of the cylinder can't
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_beamcylinder(Vector pos, float radius, 

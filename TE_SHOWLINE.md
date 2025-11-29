@@ -46,10 +46,6 @@ Draws a red dotted line between two points that disappears after 30 seconds. Use
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_showline(Vector start, Vector end, Color c=PURPLE,

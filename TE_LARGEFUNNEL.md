@@ -56,10 +56,6 @@ A large funnel of sprites and green dots getting sucked into (or pushed out of) 
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_largefunnel(Vector pos, string sprite="sprites/glow01.spr", 

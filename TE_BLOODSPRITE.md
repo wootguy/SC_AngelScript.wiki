@@ -76,10 +76,6 @@ A downward spray of sprites with an animated sprite in the center.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_bloodsprite(Vector pos, string sprite1="sprites/bloodspray.spr",

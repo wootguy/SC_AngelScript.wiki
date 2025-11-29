@@ -14,10 +14,6 @@ Throws sprites or models in some direction.
 | uint8 | noise | Amount to randomize speed and direction |
 | uint8 | renderMode | [Render mode](http://baso88.github.io/SC_AngelScript/docs/RenderModes.htm) |
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.10
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_spray(Vector pos, Vector dir, 

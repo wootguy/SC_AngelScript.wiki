@@ -76,10 +76,6 @@ Shoots a model in some direction. The model has no gravity and kills itself afte
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_projectile(Vector pos, Vector velocity, CBaseEntity@ owner=null, 

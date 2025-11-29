@@ -66,10 +66,6 @@ Expanding cube of colored particles.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_particlebust(Vector pos, uint16 radius=128, 

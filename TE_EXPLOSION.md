@@ -80,10 +80,6 @@ The standard Half-Life explosion. The sprite moves upward at 8 units per second.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_explosion(Vector pos, string sprite="sprites/zerogxplode.spr", 

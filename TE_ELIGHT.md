@@ -78,10 +78,6 @@ I can't figure out how to set up the light properly. It just looks like crap no 
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_elight(CBaseEntity@ target, Vector pos, float radius=1024.0f, 

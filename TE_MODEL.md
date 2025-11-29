@@ -89,10 +89,6 @@ Throws a rotating model with gravity, collisions, and sound effects. Models don'
 
 </table>
 
-### [](#api-function)API Function
-
-    void CEntityFuncs::EjectBrass(const Vector& in vecOrigin, const Vector& in vecVelocity, float flRotation, int iModel, TE_BOUNCE soundtype)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_model(Vector pos, Vector velocity, float yaw=0, 

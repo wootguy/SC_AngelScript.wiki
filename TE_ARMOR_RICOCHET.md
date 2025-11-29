@@ -46,10 +46,6 @@ Armor ricochet sprite and sound effect.
 
 </table>
 
-### [](#api-function)API Function
-
-    void CUtility::Ricochet(const Vector& in vecPosition, float flScale)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_ricochet(Vector pos, uint8 scale=10, 

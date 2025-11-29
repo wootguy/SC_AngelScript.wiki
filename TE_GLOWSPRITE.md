@@ -76,10 +76,6 @@ A sprite that slowly fades out after its life expires. Not animated.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_glowsprite(Vector pos, string sprite="sprites/glow01.spr", 

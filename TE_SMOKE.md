@@ -66,10 +66,6 @@ An animated sprite that moves upward at 30 units per second. Plays once.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_smoke(Vector pos, string sprite="sprites/steam1.spr", 

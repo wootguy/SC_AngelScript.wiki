@@ -66,10 +66,6 @@ Attaches a sprite or model to the target player.
 
 </table>
 
-### [](#api-function)API Function
-
-    void CBasePlayer::ShowOverheadSprite(const string& in szSpriteName, const float flZOffset, const float flLifeTime)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_playerattachment(CBasePlayer@ target, float vOffset=51.0f, 

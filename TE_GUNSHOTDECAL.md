@@ -56,10 +56,6 @@ Applies a decal to a world or entity surface. Also spawns some black particles a
 
 </table>
 
-### [](#api-function)API Function
-
-    void CUtility::GunshotDecalTrace(TraceResult& in trace, int iDecalNumber)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_gunshotdecal(Vector pos, CBaseEntity@ brushEnt=null, string decal="{handi",

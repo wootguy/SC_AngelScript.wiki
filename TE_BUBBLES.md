@@ -13,10 +13,6 @@ Spawns sprites inside of box. Sprites float upwards and disappear once they reac
 | uint8 | count | Number of sprites to spawn |
 | float | speed | Upward speed. |
 
-### [](#api-function)API Function
-
-    void Bubbles(const Vector& in vecMins, const Vector& in vecMaxs, int iCount)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_bubbles(Vector mins, Vector maxs, 

@@ -68,10 +68,6 @@ It appears to be completely useless since it's only visible for a single frame a
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_beamsprite(Vector start, Vector end,

@@ -88,10 +88,6 @@ Unlike the other decal methods, the position of a decal is determined by the int
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_multigunshot(Vector pos, Vector dir, float spreadX=512.0f, 

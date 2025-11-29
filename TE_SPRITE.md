@@ -66,10 +66,6 @@ An animated sprite. Plays once.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_sprite(Vector pos, string sprite="sprites/zerogxplode.spr", 

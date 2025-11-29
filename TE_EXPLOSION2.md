@@ -36,10 +36,6 @@ Quake-style explosion. A shorter version of [TE_TAREXPLOSION](https://github.com
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_explosion(Vector pos, NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)

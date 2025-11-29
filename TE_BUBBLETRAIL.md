@@ -88,10 +88,6 @@ The max height is set as the lowest point on the line plus the height value.
 
 </table>
 
-### [](#api-function)API Function
-
-    void CUtility::BubbleTrail(const Vector& in vecFrom, const Vector& in vecTo, int iCount)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_bubbletrail(Vector start, Vector end, 

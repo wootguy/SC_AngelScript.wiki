@@ -34,10 +34,6 @@ Kills all beams attached to the target entity.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_killbeam(CBaseEntity@ target, 

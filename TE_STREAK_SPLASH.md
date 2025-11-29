@@ -86,10 +86,6 @@ Shoots multiple tracers in some direction, affected by gravity.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_streaksplash(Vector start, Vector dir, uint8 color=250, 

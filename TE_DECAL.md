@@ -56,10 +56,6 @@ Applies a decal to a world or entity surface. Uses texture indexes 0 to 255.
 
 </table>
 
-### [](#api-function)API Function
-
-    void CUtility::DecalTrace(TraceResult& in trace, int iDecalNumber)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_decal(Vector pos, CBaseEntity@ brushEnt=null, string decal="{handi",

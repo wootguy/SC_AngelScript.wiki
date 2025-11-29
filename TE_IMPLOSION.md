@@ -66,10 +66,6 @@ Group of tracers moving towards a point.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_implosion(Vector pos, uint8 radius=255, uint8 count=32, uint8 life=5,

@@ -66,10 +66,6 @@ Draws an axis-aligned box made up of dotted lines.
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_box(Vector mins, Vector maxs, uint16 life=16, Color c=PURPLE,

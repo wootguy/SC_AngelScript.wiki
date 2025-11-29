@@ -147,11 +147,6 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 </table>
 
-### [](#api-function)API Function
-
-    void CPlayerFuncs::HudMessage(CBasePlayer@ pTargetPlayer, const HUDTextParams& in textParams, const string& in szMessage)
-    void CPlayerFuncs::HudMessageAll(const HUDTextParams& in textParams, const string& in szMessage)
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_textmessage(string text, uint8 channel=1, uint16 x=4000, uint16 y=4000, uint8 effect=2,

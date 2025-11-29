@@ -76,10 +76,6 @@ A beam trail that follows a moving entity. The trail will kill itself if the ent
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_trail(CBaseEntity@ target, string sprite="sprites/laserbeam.spr", 

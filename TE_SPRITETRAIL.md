@@ -106,10 +106,6 @@ Spawns sprites along a line or from a single point. Sprites collide with the wor
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_spritetrail(Vector start, Vector end, 

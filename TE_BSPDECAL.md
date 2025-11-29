@@ -46,10 +46,6 @@ I've haven't been able to get this working - you can't load just any texture sto
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_bspdecal(Vector pos, string decal="{handi",

@@ -84,10 +84,6 @@ Appears to be a simpler version of [TE_BEAMPOINTS](/baso88/SC_AngelScript/wiki/T
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_lightning(Vector start, Vector end, 

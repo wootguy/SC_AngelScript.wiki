@@ -56,10 +56,6 @@ Spawns randomly positioned sprites inside of a brush entity. The sprites float f
 
 </table>
 
-### [](#api-function)API Function
-
-    No API function exists as of SC 5.02
-
 ### [](#networkmessage-function)NetworkMessage Function
 
     void te_fizz(CBaseEntity@ brushEnt, 
