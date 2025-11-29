@@ -1,6 +1,6 @@
 Removes attachments created with [TE_PLAYERATTACHMENT](/baso88/SC_AngelScript/wiki/TE_PLAYERATTACHMENT) from the target player.
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,13 +34,13 @@ Removes attachments created with [TE_PLAYERATTACHMENT](/baso88/SC_AngelScript/wi
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_killplayerattachments(CBasePlayer@ plr, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_KILLPLAYERATTACHMENTS);
-        m.WriteByte(plr.entindex());
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_KILLPLAYERATTACHMENTS);
+        WRITE_BYTE(plr->entindex());
+        MESSAGE_END();
     }

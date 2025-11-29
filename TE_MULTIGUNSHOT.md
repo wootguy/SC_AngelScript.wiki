@@ -4,7 +4,7 @@ Unlike the other decal methods, the position of a decal is determined by the int
 
 <img src="te_gifs/te_multigunshot.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -66,7 +66,7 @@ Unlike the other decal methods, the position of a decal is determined by the int
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>count</td>
 
@@ -76,7 +76,7 @@ Unlike the other decal methods, the position of a decal is determined by the int
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>decal</td>
 
@@ -88,23 +88,23 @@ Unlike the other decal methods, the position of a decal is determined by the int
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_multigunshot(Vector pos, Vector dir, float spreadX=512.0f, 
-        float spreadY=512.0f, uint8 count=8, string decal="{shot4",
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        float spreadY=512.0f, uint8_t count=8, const char* decal="{shot4",
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {   
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_MULTIGUNSHOT);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteCoord(dir.x);
-        m.WriteCoord(dir.y);
-        m.WriteCoord(dir.z);
-        m.WriteCoord(spreadX);
-        m.WriteCoord(spreadY);
-        m.WriteByte(count);
-        m.WriteByte(g_EngineFuncs.DecalIndex(decal));
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_MULTIGUNSHOT);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_COORD(dir.x);
+        WRITE_COORD(dir.y);
+        WRITE_COORD(dir.z);
+        WRITE_COORD(spreadX);
+        WRITE_COORD(spreadY);
+        WRITE_BYTE(count);
+        WRITE_BYTE(g_EngineFuncs.DecalIndex(decal));
+        MESSAGE_END();
     }

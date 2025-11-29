@@ -4,7 +4,7 @@ It appears to be completely useless since it's only visible for a single frame a
 
 <img src="te_gifs/te_beamsprite.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -46,7 +46,7 @@ It appears to be completely useless since it's only visible for a single frame a
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>beamSprite</td>
 
@@ -56,7 +56,7 @@ It appears to be completely useless since it's only visible for a single frame a
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>endSprite</td>
 
@@ -68,22 +68,22 @@ It appears to be completely useless since it's only visible for a single frame a
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_beamsprite(Vector start, Vector end,
-        string beamSprite="sprites/laserbeam.spr", 
-        string endSprite="sprites/glow01.spr",
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        const char* beamSprite="sprites/laserbeam.spr", 
+        const char* endSprite="sprites/glow01.spr",
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BEAMSPRITE);
-        m.WriteCoord(start.x);
-        m.WriteCoord(start.y);
-        m.WriteCoord(start.z);
-        m.WriteCoord(end.x);
-        m.WriteCoord(end.y);
-        m.WriteCoord(end.z);
-        m.WriteShort(g_EngineFuncs.ModelIndex(beamSprite));
-        m.WriteShort(g_EngineFuncs.ModelIndex(endSprite));
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BEAMSPRITE);
+        WRITE_COORD(start.x);
+        WRITE_COORD(start.y);
+        WRITE_COORD(start.z);
+        WRITE_COORD(end.x);
+        WRITE_COORD(end.y);
+        WRITE_COORD(end.z);
+        WRITE_SHORT(MODEL_INDEX(beamSprite));
+        WRITE_SHORT(MODEL_INDEX(endSprite));
+        MESSAGE_END();
     }

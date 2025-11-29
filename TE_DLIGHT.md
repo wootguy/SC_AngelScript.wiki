@@ -2,7 +2,7 @@ A spherical dynamic light that fades over time.
 
 <img src="te_gifs/te_dlight.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ A spherical dynamic light that fades over time.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>radius</td>
 
@@ -44,17 +44,17 @@ A spherical dynamic light that fades over time.
 
 <tr>
 
-<td>Color</td>
+<td>RGBA</td>
 
 <td>c</td>
 
-<td>Light color</td>
+<td>Light RGBA</td>
 
 </tr>
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -64,7 +64,7 @@ A spherical dynamic light that fades over time.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>decayRate</td>
 
@@ -76,22 +76,22 @@ A spherical dynamic light that fades over time.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_dlight(Vector pos, uint8 radius=32, Color c=PURPLE, 
-        uint8 life=255, uint8 decayRate=50,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_dlight(Vector pos, uint8_t radius=32, RGBA c=PURPLE, 
+        uint8_t life=255, uint8_t decayRate=50,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_DLIGHT);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteByte(radius);
-        m.WriteByte(c.r);
-        m.WriteByte(c.g);
-        m.WriteByte(c.b);
-        m.WriteByte(life);
-        m.WriteByte(decayRate);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_DLIGHT);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_BYTE(radius);
+        WRITE_BYTE(c.r);
+        WRITE_BYTE(c.g);
+        WRITE_BYTE(c.b);
+        WRITE_BYTE(life);
+        WRITE_BYTE(decayRate);
+        MESSAGE_END();
     }

@@ -2,7 +2,7 @@ Armor ricochet sprite and sound effect.
 
 <img src="te_gifs/te_armor_ricochet.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ Armor ricochet sprite and sound effect.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>scale</td>
 
@@ -46,16 +46,16 @@ Armor ricochet sprite and sound effect.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_ricochet(Vector pos, uint8 scale=10, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_ricochet(Vector pos, uint8_t scale=10, 
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_ARMOR_RICOCHET);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteByte(scale);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_ARMOR_RICOCHET);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_BYTE(scale);
+        MESSAGE_END();
     }

@@ -2,7 +2,7 @@ A sprite that slowly fades out after its life expires. Not animated.
 
 <img src="te_gifs/te_glowsprite.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ A sprite that slowly fades out after its life expires. Not animated.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -44,7 +44,7 @@ A sprite that slowly fades out after its life expires. Not animated.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -54,7 +54,7 @@ A sprite that slowly fades out after its life expires. Not animated.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>scale</td>
 
@@ -64,7 +64,7 @@ A sprite that slowly fades out after its life expires. Not animated.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>alpha</td>
 
@@ -76,20 +76,20 @@ A sprite that slowly fades out after its life expires. Not animated.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_glowsprite(Vector pos, string sprite="sprites/glow01.spr", 
-        uint8 life=1, uint8 scale=10, uint8 alpha=255, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_glowsprite(Vector pos, const char* sprite="sprites/glow01.spr", 
+        uint8_t life=1, uint8_t scale=10, uint8_t alpha=255, 
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_GLOWSPRITE);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(life);
-        m.WriteByte(scale);
-        m.WriteByte(alpha);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_GLOWSPRITE);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(life);
+        WRITE_BYTE(scale);
+        WRITE_BYTE(alpha);
+        MESSAGE_END();
     }

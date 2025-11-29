@@ -2,7 +2,7 @@ Throws a rotating model with gravity, collisions, and sound effects. Models don'
 
 <img src="te_gifs/te_model.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -54,7 +54,7 @@ Throws a rotating model with gravity, collisions, and sound effects. Models don'
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>model</td>
 
@@ -64,7 +64,7 @@ Throws a rotating model with gravity, collisions, and sound effects. Models don'
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>bounceSound</td>
 
@@ -77,7 +77,7 @@ Throws a rotating model with gravity, collisions, and sound effects. Models don'
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -89,24 +89,24 @@ Throws a rotating model with gravity, collisions, and sound effects. Models don'
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_model(Vector pos, Vector velocity, float yaw=0, 
-        string model="models/agibs.mdl", uint8 bounceSound=2, uint8 life=32,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        const char* model="models/agibs.mdl", uint8_t bounceSound=2, uint8_t life=32,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
 
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_MODEL);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteCoord(velocity.x);
-        m.WriteCoord(velocity.y);
-        m.WriteCoord(velocity.z);
-        m.WriteAngle(yaw);
-        m.WriteShort(g_EngineFuncs.ModelIndex(model));
-        m.WriteByte(bounceSound);
-        m.WriteByte(life);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_MODEL);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_COORD(velocity.x);
+        WRITE_COORD(velocity.y);
+        WRITE_COORD(velocity.z);
+        WRITE_ANGLE(yaw);
+        WRITE_SHORT(MODEL_INDEX(model));
+        WRITE_BYTE(bounceSound);
+        WRITE_BYTE(life);
+        MESSAGE_END();
     }

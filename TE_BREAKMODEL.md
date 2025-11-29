@@ -4,7 +4,7 @@ This is the effect used when you destroy a func_breakable.
 
 <img src="te_gifs/te_breakmodel.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -56,7 +56,7 @@ This is the effect used when you destroy a func_breakable.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>speedNoise</td>
 
@@ -66,7 +66,7 @@ This is the effect used when you destroy a func_breakable.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>model</td>
 
@@ -76,7 +76,7 @@ This is the effect used when you destroy a func_breakable.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>count</td>
 
@@ -86,7 +86,7 @@ This is the effect used when you destroy a func_breakable.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -96,7 +96,7 @@ This is the effect used when you destroy a func_breakable.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>flags</td>
 
@@ -117,28 +117,28 @@ The following flags can be enabled in addition to the flag selected above:
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_breakmodel(Vector pos, Vector size, Vector velocity, 
-        uint8 speedNoise=16, string model="models/hgibs.mdl", 
-        uint8 count=8, uint8 life=0, uint8 flags=20,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        uint8_t speedNoise=16, const char* model="models/hgibs.mdl", 
+        uint8_t count=8, uint8_t life=0, uint8_t flags=20,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BREAKMODEL);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteCoord(size.x);
-        m.WriteCoord(size.y);
-        m.WriteCoord(size.z);
-        m.WriteCoord(velocity.x);
-        m.WriteCoord(velocity.y);
-        m.WriteCoord(velocity.z);
-        m.WriteByte(speedNoise);
-        m.WriteShort(g_EngineFuncs.ModelIndex(model));
-        m.WriteByte(count);
-        m.WriteByte(life);
-        m.WriteByte(flags);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BREAKMODEL);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_COORD(size.x);
+        WRITE_COORD(size.y);
+        WRITE_COORD(size.z);
+        WRITE_COORD(velocity.x);
+        WRITE_COORD(velocity.y);
+        WRITE_COORD(velocity.z);
+        WRITE_BYTE(speedNoise);
+        WRITE_SHORT(MODEL_INDEX(model));
+        WRITE_BYTE(count);
+        WRITE_BYTE(life);
+        WRITE_BYTE(flags);
+        MESSAGE_END();
     }

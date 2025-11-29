@@ -2,7 +2,7 @@ Shoots a model in some direction. The model has no gravity and kills itself afte
 
 <img src="te_gifs/te_projectile.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,7 +44,7 @@ Shoots a model in some direction. The model has no gravity and kills itself afte
 
 <tr>
 
-<td>CBaseEntity@</td>
+<td>CBaseEntity*</td>
 
 <td>owner</td>
 
@@ -54,7 +54,7 @@ Shoots a model in some direction. The model has no gravity and kills itself afte
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>model</td>
 
@@ -64,7 +64,7 @@ Shoots a model in some direction. The model has no gravity and kills itself afte
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -76,23 +76,23 @@ Shoots a model in some direction. The model has no gravity and kills itself afte
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_projectile(Vector pos, Vector velocity, CBaseEntity@ owner=null, 
-        string model="models/grenade.mdl", uint8 life=1, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_projectile(Vector pos, Vector velocity, CBaseEntity* owner=NULL, 
+        const char* model="models/grenade.mdl", uint8_t life=1, 
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        int ownerId = owner is null ? 0 : owner.entindex();
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_PROJECTILE);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteCoord(velocity.x);
-        m.WriteCoord(velocity.y);
-        m.WriteCoord(velocity.z);
-        m.WriteShort(g_EngineFuncs.ModelIndex(model));
-        m.WriteByte(life);
-        m.WriteByte(ownerId);
-        m.End();
+        int ownerId = owner == NULL ? 0 : owner->entindex();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_PROJECTILE);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_COORD(velocity.x);
+        WRITE_COORD(velocity.y);
+        WRITE_COORD(velocity.z);
+        WRITE_SHORT(MODEL_INDEX(model));
+        WRITE_BYTE(life);
+        WRITE_BYTE(ownerId);
+        MESSAGE_END();
     }

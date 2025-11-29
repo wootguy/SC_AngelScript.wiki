@@ -2,7 +2,7 @@ Standard bullet tracer effect.
 
 <img src="te_gifs/te_tracer.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -46,18 +46,18 @@ Standard bullet tracer effect.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_tracer(Vector start, Vector end, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_TRACER);
-        m.WriteCoord(start.x);
-        m.WriteCoord(start.y);
-        m.WriteCoord(start.z);
-        m.WriteCoord(end.x);
-        m.WriteCoord(end.y);
-        m.WriteCoord(end.z);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_TRACER);
+        WRITE_COORD(start.x);
+        WRITE_COORD(start.y);
+        WRITE_COORD(start.z);
+        WRITE_COORD(end.x);
+        WRITE_COORD(end.y);
+        WRITE_COORD(end.z);
+        MESSAGE_END();
     }

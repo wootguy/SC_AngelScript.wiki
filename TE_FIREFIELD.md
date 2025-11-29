@@ -2,7 +2,7 @@ Spawns randomly positioned sprites in a cube or on a square plane.
 
 <img src="te_gifs/te_firefield.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ Spawns randomly positioned sprites in a cube or on a square plane.
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>radius</td>
 
@@ -44,7 +44,7 @@ Spawns randomly positioned sprites in a cube or on a square plane.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -54,7 +54,7 @@ Spawns randomly positioned sprites in a cube or on a square plane.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>count</td>
 
@@ -64,7 +64,7 @@ Spawns randomly positioned sprites in a cube or on a square plane.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>flags</td>
 
@@ -79,7 +79,7 @@ Spawns randomly positioned sprites in a cube or on a square plane.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -91,22 +91,22 @@ Spawns randomly positioned sprites in a cube or on a square plane.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_firefield(Vector pos, uint16 radius=128, 
-        string sprite="sprites/grenade.spr", uint8 count=128, 
-        uint8 flags=30, uint8 life=5,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null) 
+    void te_firefield(Vector pos, uint16_t radius=128, 
+        const char* sprite="sprites/grenade.spr", uint8_t count=128, 
+        uint8_t flags=30, uint8_t life=5,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL) 
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_FIREFIELD);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteShort(radius);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(count);
-        m.WriteByte(flags);
-        m.WriteByte(life);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_FIREFIELD);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_SHORT(radius);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(count);
+        WRITE_BYTE(flags);
+        WRITE_BYTE(life);
+        MESSAGE_END();
     }

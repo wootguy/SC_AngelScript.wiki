@@ -2,7 +2,7 @@ Applies a player's custom spray to a world or entity surface.
 
 <img src="te_gifs/te_playerdecal.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,7 +44,7 @@ Applies a player's custom spray to a world or entity surface.
 
 <tr>
 
-<td>CBaseEntity@</td>
+<td>CBaseEntity*</td>
 
 <td>brushEnt</td>
 
@@ -56,18 +56,18 @@ Applies a player's custom spray to a world or entity surface.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_playerdecal(Vector pos, CBasePlayer@ plr, CBaseEntity@ brushEnt=null,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_playerdecal(Vector pos, CBasePlayer@ plr, CBaseEntity* brushEnt=NULL,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_DECAL);
-        m.WriteByte(plr.entindex());
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteShort(brushEnt is null ? 0 : brushEnt.entindex());
-        m.WriteByte(0); // decal index does not apply here but it's still required
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_DECAL);
+        WRITE_BYTE(plr->entindex());
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_SHORT(brushEnt == NULL ? 0 : brushEnt->entindex());
+        WRITE_BYTE(0); // decal index does not apply here but it's still required
+        MESSAGE_END();
     }

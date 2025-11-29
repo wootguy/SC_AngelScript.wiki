@@ -2,7 +2,7 @@ Applies a decal to a world surface. Uses texture indexes 0 to 255.
 
 <img src="te_gifs/te_worlddecal.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ Applies a decal to a world surface. Uses texture indexes 0 to 255.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>decal</td>
 
@@ -46,16 +46,16 @@ Applies a decal to a world surface. Uses texture indexes 0 to 255.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_worlddecal(Vector pos, string decal="{handi",
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_worlddecal(Vector pos, const char* decal="{handi",
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_WORLDDECAL);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteByte(g_EngineFuncs.DecalIndex(decal));
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_WORLDDECAL);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_BYTE(g_EngineFuncs.DecalIndex(decal));
+        MESSAGE_END();
     }

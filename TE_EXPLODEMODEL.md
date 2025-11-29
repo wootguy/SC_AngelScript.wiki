@@ -2,7 +2,7 @@ Spawns multiple rotating models with gravity, collisions, particle trails, and f
 
 <img src="te_gifs/te_explodemodel.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,7 +44,7 @@ Spawns multiple rotating models with gravity, collisions, particle trails, and f
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>model</td>
 
@@ -54,7 +54,7 @@ Spawns multiple rotating models with gravity, collisions, particle trails, and f
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>count</td>
 
@@ -64,7 +64,7 @@ Spawns multiple rotating models with gravity, collisions, particle trails, and f
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -76,20 +76,20 @@ Spawns multiple rotating models with gravity, collisions, particle trails, and f
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_explodemodel(Vector pos, float velocity, 
-        string model="models/hgibs.mdl", uint16 count=8, uint8 life=32,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        const char* model="models/hgibs.mdl", uint16_t count=8, uint8_t life=32,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_EXPLODEMODEL);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteCoord(velocity);
-        m.WriteShort(g_EngineFuncs.ModelIndex(model));
-        m.WriteShort(count);
-        m.WriteByte(life);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_EXPLODEMODEL);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_COORD(velocity);
+        WRITE_SHORT(MODEL_INDEX(model));
+        WRITE_SHORT(count);
+        WRITE_BYTE(life);
+        MESSAGE_END();
     }

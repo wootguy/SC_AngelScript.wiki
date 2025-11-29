@@ -2,7 +2,7 @@ An animated sprite that moves upward at 30 units per second. Plays once.
 
 <img src="te_gifs/te_smoke.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ An animated sprite that moves upward at 30 units per second. Plays once.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -44,7 +44,7 @@ An animated sprite that moves upward at 30 units per second. Plays once.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>scale</td>
 
@@ -54,7 +54,7 @@ An animated sprite that moves upward at 30 units per second. Plays once.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>frameRate</td>
 
@@ -66,19 +66,19 @@ An animated sprite that moves upward at 30 units per second. Plays once.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_smoke(Vector pos, string sprite="sprites/steam1.spr", 
+    void te_smoke(Vector pos, const char* sprite="sprites/steam1.spr", 
         int scale=10, int frameRate=15,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_SMOKE);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(scale);
-        m.WriteByte(frameRate);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_SMOKE);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(scale);
+        WRITE_BYTE(frameRate);
+        MESSAGE_END();
     }

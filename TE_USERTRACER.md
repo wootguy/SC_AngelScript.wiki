@@ -4,7 +4,7 @@ Due to the low precision of the **life** parameter, the tracer distance is much 
 
 <img src="te_gifs/te_usertracer.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -56,18 +56,18 @@ Due to the low precision of the **life** parameter, the tracer distance is much 
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
-<td>color</td>
+<td>RGBA</td>
 
-<td>Tracer color (index in [Engine Pallete #2](Temporary-Entities#engine-pallete-2)).  
-Only values 0-12 are allowed. The default color index is 4.</td>
+<td>Tracer RGBA (index in [Engine Pallete #2](Temporary-Entities#engine-pallete-2)).  
+Only values 0-12 are allowed. The default RGBA index is 4.</td>
 
 </tr>
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -77,7 +77,7 @@ Only values 0-12 are allowed. The default color index is 4.</td>
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>length</td>
 
@@ -89,23 +89,23 @@ Only values 0-12 are allowed. The default color index is 4.</td>
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_usertracer(Vector pos, Vector dir, float speed=6000.0f, 
-        uint8 life=32, uint color=4, uint8 length=12,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        uint8_t life=32, uint RGBA=4, uint8_t length=12,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
         Vector velocity = dir*speed;
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_USERTRACER);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteCoord(velocity.x);
-        m.WriteCoord(velocity.y);
-        m.WriteCoord(velocity.z);
-        m.WriteByte(life);
-        m.WriteByte(color);
-        m.WriteByte(length);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_USERTRACER);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_COORD(velocity.x);
+        WRITE_COORD(velocity.y);
+        WRITE_COORD(velocity.z);
+        WRITE_BYTE(life);
+        WRITE_BYTE(RGBA);
+        WRITE_BYTE(length);
+        MESSAGE_END();
     }

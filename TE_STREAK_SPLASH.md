@@ -2,7 +2,7 @@ Shoots multiple tracers in some direction, affected by gravity.
 
 <img src="te_gifs/te_streak_splash.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,17 +44,17 @@ Shoots multiple tracers in some direction, affected by gravity.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
-<td>color</td>
+<td>RGBA</td>
 
-<td>Tracer color (index in [Engine Pallete #2](Temporary-Entities#engine-pallete-2))</td>
+<td>Tracer RGBA (index in [Engine Pallete #2](Temporary-Entities#engine-pallete-2))</td>
 
 </tr>
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>count</td>
 
@@ -64,7 +64,7 @@ Shoots multiple tracers in some direction, affected by gravity.
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>speed</td>
 
@@ -74,7 +74,7 @@ Shoots multiple tracers in some direction, affected by gravity.
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>speedNoise</td>
 
@@ -86,23 +86,23 @@ Shoots multiple tracers in some direction, affected by gravity.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_streaksplash(Vector start, Vector dir, uint8 color=250, 
-        uint16 count=256, uint16 speed=2048, uint16 speedNoise=128, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_streaksplash(Vector start, Vector dir, uint8_t RGBA=250, 
+        uint16_t count=256, uint16_t speed=2048, uint16_t speedNoise=128, 
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_STREAK_SPLASH);
-        m.WriteCoord(start.x);
-        m.WriteCoord(start.y);
-        m.WriteCoord(start.z);
-        m.WriteCoord(dir.x);
-        m.WriteCoord(dir.y);
-        m.WriteCoord(dir.z);
-        m.WriteByte(color);
-        m.WriteShort(count);
-        m.WriteShort(speed);
-        m.WriteShort(speedNoise);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_STREAK_SPLASH);
+        WRITE_COORD(start.x);
+        WRITE_COORD(start.y);
+        WRITE_COORD(start.z);
+        WRITE_COORD(dir.x);
+        WRITE_COORD(dir.y);
+        WRITE_COORD(dir.z);
+        WRITE_BYTE(RGBA);
+        WRITE_SHORT(count);
+        WRITE_SHORT(speed);
+        WRITE_SHORT(speedNoise);
+        MESSAGE_END();
     }

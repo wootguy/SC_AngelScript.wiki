@@ -2,7 +2,7 @@ An additive sprite beam between two static points.
 
 <img src="te_gifs/te_beampoints.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,7 +44,7 @@ An additive sprite beam between two static points.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -54,7 +54,7 @@ An additive sprite beam between two static points.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>frameStart</td>
 
@@ -64,7 +64,7 @@ An additive sprite beam between two static points.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>frameRate</td>
 
@@ -74,7 +74,7 @@ An additive sprite beam between two static points.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -84,7 +84,7 @@ An additive sprite beam between two static points.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>width</td>
 
@@ -94,7 +94,7 @@ An additive sprite beam between two static points.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>noise</td>
 
@@ -104,17 +104,17 @@ An additive sprite beam between two static points.
 
 <tr>
 
-<td>Color</td>
+<td>RGBA</td>
 
 <td>c</td>
 
-<td>Beam color and brightness</td>
+<td>Beam RGBA and brightness</td>
 
 </tr>
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>scroll</td>
 
@@ -126,32 +126,32 @@ An additive sprite beam between two static points.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_beampoints(Vector start, Vector end, 
-        string sprite="sprites/laserbeam.spr", uint8 frameStart=0, 
-        uint8 frameRate=100, uint8 life=10, uint8 width=32, uint8 noise=1, 
-        Color c=PURPLE, uint8 scroll=32,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        const char* sprite="sprites/laserbeam.spr", uint8_t frameStart=0, 
+        uint8_t frameRate=100, uint8_t life=10, uint8_t width=32, uint8_t noise=1, 
+        RGBA c=PURPLE, uint8_t scroll=32,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BEAMPOINTS);
-        m.WriteCoord(start.x);
-        m.WriteCoord(start.y);
-        m.WriteCoord(start.z);
-        m.WriteCoord(end.x);
-        m.WriteCoord(end.y);
-        m.WriteCoord(end.z);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(frameStart);
-        m.WriteByte(frameRate);
-        m.WriteByte(life);
-        m.WriteByte(width);
-        m.WriteByte(noise);
-        m.WriteByte(c.r);
-        m.WriteByte(c.g);
-        m.WriteByte(c.b);
-        m.WriteByte(c.a); // actually brightness
-        m.WriteByte(scroll);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BEAMPOINTS);
+        WRITE_COORD(start.x);
+        WRITE_COORD(start.y);
+        WRITE_COORD(start.z);
+        WRITE_COORD(end.x);
+        WRITE_COORD(end.y);
+        WRITE_COORD(end.z);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(frameStart);
+        WRITE_BYTE(frameRate);
+        WRITE_BYTE(life);
+        WRITE_BYTE(width);
+        WRITE_BYTE(noise);
+        WRITE_BYTE(c.r);
+        WRITE_BYTE(c.g);
+        WRITE_BYTE(c.b);
+        WRITE_BYTE(c.a); // actually brightness
+        WRITE_BYTE(scroll);
+        MESSAGE_END();
     }

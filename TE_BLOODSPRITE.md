@@ -2,7 +2,7 @@ A downward spray of sprites with an animated sprite in the center.
 
 <img src="te_gifs/te_bloodsprite.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ A downward spray of sprites with an animated sprite in the center.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite1</td>
 
@@ -44,7 +44,7 @@ A downward spray of sprites with an animated sprite in the center.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite2</td>
 
@@ -54,17 +54,17 @@ A downward spray of sprites with an animated sprite in the center.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
-<td>color</td>
+<td>RGBA</td>
 
-<td>Sprite color (index in [Engine Pallete #1](Temporary-Entities#engine-pallete-1))</td>
+<td>Sprite RGBA (index in [Engine Pallete #1](Temporary-Entities#engine-pallete-1))</td>
 
 </tr>
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>scale</td>
 
@@ -76,20 +76,20 @@ A downward spray of sprites with an animated sprite in the center.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_bloodsprite(Vector pos, string sprite1="sprites/bloodspray.spr",
-        string sprite2="sprites/blood.spr", uint8 color=70, uint8 scale=3,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_bloodsprite(Vector pos, const char* sprite1="sprites/bloodspray.spr",
+        const char* sprite2="sprites/blood.spr", uint8_t RGBA=70, uint8_t scale=3,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BLOODSPRITE);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite1));
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite2));
-        m.WriteByte(color);
-        m.WriteByte(scale);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BLOODSPRITE);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_SHORT(MODEL_INDEX(sprite1));
+        WRITE_SHORT(MODEL_INDEX(sprite2));
+        WRITE_BYTE(RGBA);
+        WRITE_BYTE(scale);
+        MESSAGE_END();
     }

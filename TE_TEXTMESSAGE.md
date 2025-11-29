@@ -1,6 +1,6 @@
 Basically just a game_text. Don't bother using the NetworkMessage version as the API function has the same power and can center text properly.
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -22,7 +22,7 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>test</td>
 
@@ -32,7 +32,7 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>channel</td>
 
@@ -42,7 +42,7 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>x</td>
 
@@ -52,7 +52,7 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>y</td>
 
@@ -62,7 +62,7 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>effect</td>
 
@@ -75,27 +75,27 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 <tr>
 
-<td>Color</td>
+<td>RGBA</td>
 
-<td>textColor</td>
+<td>textRGBA</td>
 
-<td>Color of the text</td>
-
-</tr>
-
-<tr>
-
-<td>Color</td>
-
-<td>effectColor</td>
-
-<td>Text color during effect animation</td>
+<td>RGBA of the text</td>
 
 </tr>
 
 <tr>
 
-<td>uint16</td>
+<td>RGBA</td>
+
+<td>effectRGBA</td>
+
+<td>Text RGBA during effect animation</td>
+
+</tr>
+
+<tr>
+
+<td>uint16_t</td>
 
 <td>fadeInTime</td>
 
@@ -105,7 +105,7 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>fadeOutTime</td>
 
@@ -115,7 +115,7 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>fadeInTime</td>
 
@@ -125,7 +125,7 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>holdTime</td>
 
@@ -135,7 +135,7 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>scanTime</td>
 
@@ -147,32 +147,32 @@ Basically just a game_text. Don't bother using the NetworkMessage version as the
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_textmessage(string text, uint8 channel=1, uint16 x=4000, uint16 y=4000, uint8 effect=2,
-        Color textColor=WHITE, Color effectColor=PURPLE, uint16 fadeInTime=16, 
-        uint16 fadeOutTime=16, uint16 holdTime=300, uint16 scanTime=20,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_textmessage(const char* text, uint8_t channel=1, uint16_t x=4000, uint16_t y=4000, uint8_t effect=2,
+        RGBA textRGBA=WHITE, RGBA effectRGBA=PURPLE, uint16_t fadeInTime=16, 
+        uint16_t fadeOutTime=16, uint16_t holdTime=300, uint16_t scanTime=20,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_TEXTMESSAGE);
-        m.WriteByte(channel);
-        m.WriteShort(x);
-        m.WriteShort(y);
-        m.WriteByte(effect);
-        m.WriteByte(textColor.r);
-        m.WriteByte(textColor.g);
-        m.WriteByte(textColor.b);
-        m.WriteByte(textColor.a);
-        m.WriteByte(effectColor.r);
-        m.WriteByte(effectColor.g);
-        m.WriteByte(effectColor.b);
-        m.WriteByte(effectColor.a);
-        m.WriteShort(fadeInTime);
-        m.WriteShort(fadeOutTime);
-        m.WriteShort(holdTime);
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_TEXTMESSAGE);
+        WRITE_BYTE(channel);
+        WRITE_SHORT(x);
+        WRITE_SHORT(y);
+        WRITE_BYTE(effect);
+        WRITE_BYTE(textRGBA.r);
+        WRITE_BYTE(textRGBA.g);
+        WRITE_BYTE(textRGBA.b);
+        WRITE_BYTE(textRGBA.a);
+        WRITE_BYTE(effectRGBA.r);
+        WRITE_BYTE(effectRGBA.g);
+        WRITE_BYTE(effectRGBA.b);
+        WRITE_BYTE(effectRGBA.a);
+        WRITE_SHORT(fadeInTime);
+        WRITE_SHORT(fadeOutTime);
+        WRITE_SHORT(holdTime);
         if (effect == 2 and scanTime > 0) 
-            m.WriteShort(scanTime);
-        m.WriteString(text);
-        m.End();
+            WRITE_SHORT(scanTime);
+        WRITE_STRING(text);
+        MESSAGE_END();
     }

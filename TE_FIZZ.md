@@ -2,7 +2,7 @@ Spawns randomly positioned sprites inside of a brush entity. The sprites float f
 
 <img src="te_gifs/te_fizz.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -24,7 +24,7 @@ Spawns randomly positioned sprites inside of a brush entity. The sprites float f
 
 <tr>
 
-<td>CBaseEntity@</td>
+<td>CBaseEntity*</td>
 
 <td>brushEnt</td>
 
@@ -34,7 +34,7 @@ Spawns randomly positioned sprites inside of a brush entity. The sprites float f
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -44,7 +44,7 @@ Spawns randomly positioned sprites inside of a brush entity. The sprites float f
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>density</td>
 
@@ -56,16 +56,16 @@ Spawns randomly positioned sprites inside of a brush entity. The sprites float f
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_fizz(CBaseEntity@ brushEnt, 
-        string sprite="sprites/bubble.spr", uint8 density=100,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_fizz(CBaseEntity* brushEnt, 
+        const char* sprite="sprites/bubble.spr", uint8_t density=100,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_FIZZ);
-        m.WriteShort(brushEnt.entindex());
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(density);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_FIZZ);
+        WRITE_SHORT(brushEnt->entindex());
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(density);
+        MESSAGE_END();
     }

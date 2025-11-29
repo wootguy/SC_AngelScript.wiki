@@ -1,6 +1,6 @@
 Appears to be a simpler version of [TE_BEAMPOINTS](/baso88/SC_AngelScript/wiki/TE_BEAMPOINTS) (fewer parameters). I can't get it to work.
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -42,7 +42,7 @@ Appears to be a simpler version of [TE_BEAMPOINTS](/baso88/SC_AngelScript/wiki/T
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -52,7 +52,7 @@ Appears to be a simpler version of [TE_BEAMPOINTS](/baso88/SC_AngelScript/wiki/T
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -62,7 +62,7 @@ Appears to be a simpler version of [TE_BEAMPOINTS](/baso88/SC_AngelScript/wiki/T
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>width</td>
 
@@ -72,7 +72,7 @@ Appears to be a simpler version of [TE_BEAMPOINTS](/baso88/SC_AngelScript/wiki/T
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>noise</td>
 
@@ -84,24 +84,24 @@ Appears to be a simpler version of [TE_BEAMPOINTS](/baso88/SC_AngelScript/wiki/T
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_lightning(Vector start, Vector end, 
-        string sprite="sprites/laserbeam.spr", int life=10, int width=32, 
+        const char* sprite="sprites/laserbeam.spr", int life=10, int width=32, 
         int noise=1, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_LIGHTNING);
-        m.WriteCoord(start.x);
-        m.WriteCoord(start.y);
-        m.WriteCoord(start.z);
-        m.WriteCoord(end.x);
-        m.WriteCoord(end.y);
-        m.WriteCoord(end.z);
-        m.WriteByte(life);
-        m.WriteByte(width);
-        m.WriteByte(noise);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_LIGHTNING);
+        WRITE_COORD(start.x);
+        WRITE_COORD(start.y);
+        WRITE_COORD(start.z);
+        WRITE_COORD(end.x);
+        WRITE_COORD(end.y);
+        WRITE_COORD(end.z);
+        WRITE_BYTE(life);
+        WRITE_BYTE(width);
+        WRITE_BYTE(noise);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        MESSAGE_END();
     }

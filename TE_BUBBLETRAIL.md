@@ -4,7 +4,7 @@ The max height is set as the lowest point on the line plus the height value.
 
 <img src="te_gifs/te_bubbletrail.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -46,7 +46,7 @@ The max height is set as the lowest point on the line plus the height value.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -66,7 +66,7 @@ The max height is set as the lowest point on the line plus the height value.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>count</td>
 
@@ -88,24 +88,24 @@ The max height is set as the lowest point on the line plus the height value.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_bubbletrail(Vector start, Vector end, 
-        string sprite="sprites/bubble.spr", float height=128.0f,
-        uint8 count=16, float speed=16.0f, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        const char* sprite="sprites/bubble.spr", float height=128.0f,
+        uint8_t count=16, float speed=16.0f, 
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BUBBLETRAIL);
-        m.WriteCoord(start.x);
-        m.WriteCoord(start.y);
-        m.WriteCoord(start.z);
-        m.WriteCoord(end.x);
-        m.WriteCoord(end.y);
-        m.WriteCoord(end.z);
-        m.WriteCoord(height);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(count);
-        m.WriteCoord(speed);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BUBBLETRAIL);
+        WRITE_COORD(start.x);
+        WRITE_COORD(start.y);
+        WRITE_COORD(start.z);
+        WRITE_COORD(end.x);
+        WRITE_COORD(end.y);
+        WRITE_COORD(end.z);
+        WRITE_COORD(height);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(count);
+        WRITE_COORD(speed);
+        MESSAGE_END();
     }

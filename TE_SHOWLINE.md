@@ -2,7 +2,7 @@ Draws a red dotted line between two points that disappears after 30 seconds. Use
 
 <img src="te_gifs/te_showline.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -46,18 +46,18 @@ Draws a red dotted line between two points that disappears after 30 seconds. Use
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_showline(Vector start, Vector end, Color c=PURPLE,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_showline(Vector start, Vector end, RGBA c=PURPLE,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_SHOWLINE);
-        m.WriteCoord(start.x);
-        m.WriteCoord(start.y);
-        m.WriteCoord(start.z);
-        m.WriteCoord(end.x);
-        m.WriteCoord(end.y);
-        m.WriteCoord(end.z);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_SHOWLINE);
+        WRITE_COORD(start.x);
+        WRITE_COORD(start.y);
+        WRITE_COORD(start.z);
+        WRITE_COORD(end.x);
+        WRITE_COORD(end.y);
+        WRITE_COORD(end.z);
+        MESSAGE_END();
     }

@@ -2,7 +2,7 @@ Throws sprites in some direction. Sprites have gravity, fade out, and pass throu
 
 <img src="te_gifs/te_sprite_spray.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,7 +44,7 @@ Throws sprites in some direction. Sprites have gravity, fade out, and pass throu
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -54,7 +54,7 @@ Throws sprites in some direction. Sprites have gravity, fade out, and pass throu
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>count</td>
 
@@ -64,7 +64,7 @@ Throws sprites in some direction. Sprites have gravity, fade out, and pass throu
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>speed</td>
 
@@ -74,7 +74,7 @@ Throws sprites in some direction. Sprites have gravity, fade out, and pass throu
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>noise</td>
 
@@ -86,24 +86,24 @@ Throws sprites in some direction. Sprites have gravity, fade out, and pass throu
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_spritespray(Vector pos, Vector dir, 
-        string sprite="sprites/bubble.spr", uint8 count=8, 
-        uint8 speed=16, uint8 noise=255,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        const char* sprite="sprites/bubble.spr", uint8_t count=8, 
+        uint8_t speed=16, uint8_t noise=255,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_SPRITE_SPRAY);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteCoord(dir.x);
-        m.WriteCoord(dir.y);
-        m.WriteCoord(dir.z);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(count);
-        m.WriteByte(speed);
-        m.WriteByte(noise);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_SPRITE_SPRAY);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_COORD(dir.x);
+        WRITE_COORD(dir.y);
+        WRITE_COORD(dir.z);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(count);
+        WRITE_BYTE(speed);
+        WRITE_BYTE(noise);
+        MESSAGE_END();
     }

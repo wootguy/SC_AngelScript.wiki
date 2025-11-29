@@ -2,7 +2,7 @@ The standard Half-Life explosion. The sprite moves upward at 8 units per second.
 
 <img src="te_gifs/te_explosion.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ The standard Half-Life explosion. The sprite moves upward at 8 units per second.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -44,7 +44,7 @@ The standard Half-Life explosion. The sprite moves upward at 8 units per second.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>scale</td>
 
@@ -54,7 +54,7 @@ The standard Half-Life explosion. The sprite moves upward at 8 units per second.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>frameRate</td>
 
@@ -64,7 +64,7 @@ The standard Half-Life explosion. The sprite moves upward at 8 units per second.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>flags</td>
 
@@ -80,20 +80,20 @@ The standard Half-Life explosion. The sprite moves upward at 8 units per second.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_explosion(Vector pos, string sprite="sprites/zerogxplode.spr", 
+    void te_explosion(Vector pos, const char* sprite="sprites/zerogxplode.spr", 
         int scale=10, int frameRate=15, int flags=0,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_EXPLOSION);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(scale);
-        m.WriteByte(frameRate);
-        m.WriteByte(flags);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_EXPLOSION);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(scale);
+        WRITE_BYTE(frameRate);
+        WRITE_BYTE(flags);
+        MESSAGE_END();
     }

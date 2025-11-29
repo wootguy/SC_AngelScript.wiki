@@ -1,8 +1,8 @@
-Ejects several small clumps of colored particles.
+Ejects several small clumps of RGBAed particles.
 
 <img src="te_gifs/te_blood.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,17 +44,17 @@ Ejects several small clumps of colored particles.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
-<td>color</td>
+<td>RGBA</td>
 
-<td>Particle color (index in [Engine Pallete #1](Temporary-Entities#engine-pallete-1))</td>
+<td>Particle RGBA (index in [Engine Pallete #1](Temporary-Entities#engine-pallete-1))</td>
 
 </tr>
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>speed</td>
 
@@ -66,20 +66,20 @@ Ejects several small clumps of colored particles.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_blood(Vector pos, Vector dir, uint8 color=70, uint8 speed=16,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_blood(Vector pos, Vector dir, uint8_t RGBA=70, uint8_t speed=16,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BLOOD);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteCoord(dir.x);
-        m.WriteCoord(dir.y);
-        m.WriteCoord(dir.z);
-        m.WriteByte(color);
-        m.WriteByte(speed);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BLOOD);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_COORD(dir.x);
+        WRITE_COORD(dir.y);
+        WRITE_COORD(dir.z);
+        WRITE_BYTE(RGBA);
+        WRITE_BYTE(speed);
+        MESSAGE_END();
     }

@@ -2,7 +2,7 @@ A flashing sprite combined with a small splash of tracers. Sound effect not incl
 
 <img src="te_gifs/te_sparks.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -36,15 +36,15 @@ A flashing sprite combined with a small splash of tracers. Sound effect not incl
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_sparks(Vector pos, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_SPARKS);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_SPARKS);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        MESSAGE_END();
     }

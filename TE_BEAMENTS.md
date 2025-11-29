@@ -2,7 +2,7 @@ An additive sprite beam between two moving entities.
 
 <img src="te_gifs/te_beaments.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -24,7 +24,7 @@ An additive sprite beam between two moving entities.
 
 <tr>
 
-<td>CBaseEntity@</td>
+<td>CBaseEntity*</td>
 
 <td>start</td>
 
@@ -34,7 +34,7 @@ An additive sprite beam between two moving entities.
 
 <tr>
 
-<td>CBaseEntity@</td>
+<td>CBaseEntity*</td>
 
 <td>end</td>
 
@@ -44,7 +44,7 @@ An additive sprite beam between two moving entities.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -54,7 +54,7 @@ An additive sprite beam between two moving entities.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>frameStart</td>
 
@@ -64,7 +64,7 @@ An additive sprite beam between two moving entities.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>frameRate</td>
 
@@ -74,7 +74,7 @@ An additive sprite beam between two moving entities.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -84,7 +84,7 @@ An additive sprite beam between two moving entities.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>width</td>
 
@@ -94,7 +94,7 @@ An additive sprite beam between two moving entities.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>noise</td>
 
@@ -104,17 +104,17 @@ An additive sprite beam between two moving entities.
 
 <tr>
 
-<td>Color</td>
+<td>RGBA</td>
 
 <td>c</td>
 
-<td>Beam color and brightness</td>
+<td>Beam RGBA and brightness</td>
 
 </tr>
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>scroll</td>
 
@@ -126,28 +126,28 @@ An additive sprite beam between two moving entities.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_beaments(CBaseEntity@ start, CBaseEntity@ end, 
-        string sprite="sprites/laserbeam.spr", int frameStart=0, 
+    void te_beaments(CBaseEntity* start, CBaseEntity* end, 
+        const char* sprite="sprites/laserbeam.spr", int frameStart=0, 
         int frameRate=100, int life=10, int width=32, int noise=1, 
-        Color c=PURPLE, int scroll=32,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        RGBA c=PURPLE, int scroll=32,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BEAMENTS);
-        m.WriteShort(start.entindex());
-        m.WriteShort(end.entindex());
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(frameStart);
-        m.WriteByte(frameRate);
-        m.WriteByte(life);
-        m.WriteByte(width);
-        m.WriteByte(noise);
-        m.WriteByte(c.r);
-        m.WriteByte(c.g);
-        m.WriteByte(c.b);
-        m.WriteByte(c.a); // actually brightness
-        m.WriteByte(scroll);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BEAMENTS);
+        WRITE_SHORT(start->entindex());
+        WRITE_SHORT(end->entindex());
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(frameStart);
+        WRITE_BYTE(frameRate);
+        WRITE_BYTE(life);
+        WRITE_BYTE(width);
+        WRITE_BYTE(noise);
+        WRITE_BYTE(c.r);
+        WRITE_BYTE(c.g);
+        WRITE_BYTE(c.b);
+        WRITE_BYTE(c.a); // actually brightness
+        WRITE_BYTE(scroll);
+        MESSAGE_END();
     }

@@ -1,8 +1,8 @@
-Expanding cube of colored particles.
+Expanding cube of RGBAed particles.
 
 <img src="te_gifs/te_particleburst.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ Expanding cube of colored particles.
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>radius</td>
 
@@ -44,17 +44,17 @@ Expanding cube of colored particles.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
-<td>color</td>
+<td>RGBA</td>
 
-<td>Particle color (index in [Engine Pallete #1](Temporary-Entities#engine-pallete-1))</td>
+<td>Particle RGBA (index in [Engine Pallete #1](Temporary-Entities#engine-pallete-1))</td>
 
 </tr>
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -66,19 +66,19 @@ Expanding cube of colored particles.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_particlebust(Vector pos, uint16 radius=128, 
-        uint8 color=250, uint8 life=5,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_particlebust(Vector pos, uint16_t radius=128, 
+        uint8_t RGBA=250, uint8_t life=5,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_PARTICLEBURST);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteShort(radius);
-        m.WriteByte(color);
-        m.WriteByte(life);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_PARTICLEBURST);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_SHORT(radius);
+        WRITE_BYTE(RGBA);
+        WRITE_BYTE(life);
+        MESSAGE_END();
     }

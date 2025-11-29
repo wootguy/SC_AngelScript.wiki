@@ -2,7 +2,7 @@ Applies a decal to a world or entity surface. Also spawns some black particles a
 
 <img src="te_gifs/te_gunshotdecal.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ Applies a decal to a world or entity surface. Also spawns some black particles a
 
 <tr>
 
-<td>CBaseEntity@</td>
+<td>CBaseEntity*</td>
 
 <td>brushEnt</td>
 
@@ -44,7 +44,7 @@ Applies a decal to a world or entity surface. Also spawns some black particles a
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>decal</td>
 
@@ -56,17 +56,17 @@ Applies a decal to a world or entity surface. Also spawns some black particles a
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_gunshotdecal(Vector pos, CBaseEntity@ brushEnt=null, string decal="{handi",
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_gunshotdecal(Vector pos, CBaseEntity* brushEnt=NULL, const char* decal="{handi",
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_DECAL);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteShort(brushEnt is null ? 0 : brushEnt.entindex());
-        m.WriteByte(g_EngineFuncs.DecalIndex(decal));
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_DECAL);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_SHORT(brushEnt == NULL ? 0 : brushEnt->entindex());
+        WRITE_BYTE(g_EngineFuncs.DecalIndex(decal));
+        MESSAGE_END();
     }

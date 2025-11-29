@@ -2,7 +2,7 @@ Group of tracers moving towards a point.
 
 <img src="te_gifs/te_implosion.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ Group of tracers moving towards a point.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>radius</td>
 
@@ -44,7 +44,7 @@ Group of tracers moving towards a point.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>count</td>
 
@@ -54,7 +54,7 @@ Group of tracers moving towards a point.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -66,18 +66,18 @@ Group of tracers moving towards a point.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_implosion(Vector pos, uint8 radius=255, uint8 count=32, uint8 life=5,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_implosion(Vector pos, uint8_t radius=255, uint8_t count=32, uint8_t life=5,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_IMPLOSION);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteByte(radius);
-        m.WriteByte(count);
-        m.WriteByte(life);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_IMPLOSION);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_BYTE(radius);
+        WRITE_BYTE(count);
+        WRITE_BYTE(life);
+        MESSAGE_END();
     }

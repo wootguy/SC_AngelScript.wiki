@@ -2,7 +2,7 @@ Attaches a sprite or model to the target player.
 
 <img src="te_gifs/te_playerattachment.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,7 +44,7 @@ Attaches a sprite or model to the target player.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -54,7 +54,7 @@ Attaches a sprite or model to the target player.
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>life</td>
 
@@ -66,17 +66,17 @@ Attaches a sprite or model to the target player.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_playerattachment(CBasePlayer@ target, float vOffset=51.0f, 
-        string sprite="sprites/bubble.spr", uint16 life=16, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        const char* sprite="sprites/bubble.spr", uint16_t life=16, 
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_PLAYERATTACHMENT);
-        m.WriteByte(target.entindex());
-        m.WriteCoord(vOffset);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteShort(life);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_PLAYERATTACHMENT);
+        WRITE_BYTE(target->entindex());
+        WRITE_COORD(vOffset);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_SHORT(life);
+        MESSAGE_END();
     }

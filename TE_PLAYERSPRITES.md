@@ -2,7 +2,7 @@ Fills the player's collision box with sprites. A single sprite floats up and awa
 
 <img src="te_gifs/te_playersprites.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ Fills the player's collision box with sprites. A single sprite floats up and awa
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -44,7 +44,7 @@ Fills the player's collision box with sprites. A single sprite floats up and awa
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>count</td>
 
@@ -56,17 +56,17 @@ Fills the player's collision box with sprites. A single sprite floats up and awa
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_playersprites(CBasePlayer@ target, 
-        string sprite="sprites/bubble.spr", uint8 count=16,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        const char* sprite="sprites/bubble.spr", uint8_t count=16,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_PLAYERSPRITES);
-        m.WriteShort(target.entindex());
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(count);
-        m.WriteByte(0); // "size variation" - has no effect
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_PLAYERSPRITES);
+        WRITE_SHORT(target->entindex());
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(count);
+        WRITE_BYTE(0); // "size variation" - has no effect
+        MESSAGE_END();
     }

@@ -1,8 +1,8 @@
-Ejects two streams of colored particles that fall to the ground. One stream is more condensed than the other.
+Ejects two streams of RGBAed particles that fall to the ground. One stream is more condensed than the other.
 
 <img src="te_gifs/te_bloodstream.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,17 +44,17 @@ Ejects two streams of colored particles that fall to the ground. One stream is m
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
-<td>color</td>
+<td>RGBA</td>
 
-<td>Sprite color (index in [Engine Pallete #1](Temporary-Entities#engine-pallete-1))</td>
+<td>Sprite RGBA (index in [Engine Pallete #1](Temporary-Entities#engine-pallete-1))</td>
 
 </tr>
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>speed</td>
 
@@ -66,20 +66,20 @@ Ejects two streams of colored particles that fall to the ground. One stream is m
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_bloodstream(Vector pos, Vector dir, uint8 color=70, uint8 speed=64,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_bloodstream(Vector pos, Vector dir, uint8_t RGBA=70, uint8_t speed=64,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BLOODSTREAM);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteCoord(dir.x);
-        m.WriteCoord(dir.y);
-        m.WriteCoord(dir.z);
-        m.WriteByte(color);
-        m.WriteByte(speed);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BLOODSTREAM);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_COORD(dir.x);
+        WRITE_COORD(dir.y);
+        WRITE_COORD(dir.z);
+        WRITE_BYTE(RGBA);
+        WRITE_BYTE(speed);
+        MESSAGE_END();
     }

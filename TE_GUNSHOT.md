@@ -2,7 +2,7 @@ Small group of gray dots with a ricochet sound.
 
 <img src="te_gifs/te_gunshot.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -36,15 +36,15 @@ Small group of gray dots with a ricochet sound.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_gunshot(Vector pos, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_GUNSHOT);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_GUNSHOT);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        MESSAGE_END();
     }

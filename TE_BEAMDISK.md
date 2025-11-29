@@ -2,7 +2,7 @@ An additive sprite disk that expands over time. The orientation of the disk can'
 
 <img src="te_gifs/te_beamdisk.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,7 +44,7 @@ An additive sprite disk that expands over time. The orientation of the disk can'
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -54,7 +54,7 @@ An additive sprite disk that expands over time. The orientation of the disk can'
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>startFrame</td>
 
@@ -64,7 +64,7 @@ An additive sprite disk that expands over time. The orientation of the disk can'
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>frameRate</td>
 
@@ -74,7 +74,7 @@ An additive sprite disk that expands over time. The orientation of the disk can'
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -84,17 +84,17 @@ An additive sprite disk that expands over time. The orientation of the disk can'
 
 <tr>
 
-<td>Color</td>
+<td>RGBA</td>
 
 <td>c</td>
 
-<td>Color of the disk sprite</td>
+<td>RGBA of the disk sprite</td>
 
 </tr>
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>scrollSpeed</td>
 
@@ -107,31 +107,31 @@ Values < 10 have no effect.</td>
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_beamdisk(Vector pos, float radius, 
-        string sprite="sprites/laserbeam.spr", uint8 startFrame=0, 
-        uint8 frameRate=16, uint8 life=8, Color c=PURPLE, uint8 scrollSpeed=0, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        const char* sprite="sprites/laserbeam.spr", uint8_t startFrame=0, 
+        uint8_t frameRate=16, uint8_t life=8, RGBA c=PURPLE, uint8_t scrollSpeed=0, 
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BEAMDISK);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z + radius);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(startFrame);
-        m.WriteByte(frameRate);
-        m.WriteByte(life);
-        m.WriteByte(1); // "width" - has no effect
-        m.WriteByte(0); // "noise" - has no effect
-        m.WriteByte(c.r);
-        m.WriteByte(c.g);
-        m.WriteByte(c.b);
-        m.WriteByte(c.a);
-        m.WriteByte(scrollSpeed);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BEAMDISK);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z + radius);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(startFrame);
+        WRITE_BYTE(frameRate);
+        WRITE_BYTE(life);
+        WRITE_BYTE(1); // "width" - has no effect
+        WRITE_BYTE(0); // "noise" - has no effect
+        WRITE_BYTE(c.r);
+        WRITE_BYTE(c.g);
+        WRITE_BYTE(c.b);
+        WRITE_BYTE(c.a);
+        WRITE_BYTE(scrollSpeed);
+        MESSAGE_END();
     }

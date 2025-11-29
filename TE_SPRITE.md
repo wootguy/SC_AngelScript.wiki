@@ -2,7 +2,7 @@ An animated sprite. Plays once.
 
 <img src="te_gifs/te_sprite.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ An animated sprite. Plays once.
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -44,7 +44,7 @@ An animated sprite. Plays once.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>scale</td>
 
@@ -54,7 +54,7 @@ An animated sprite. Plays once.
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>alpha</td>
 
@@ -66,19 +66,19 @@ An animated sprite. Plays once.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_sprite(Vector pos, string sprite="sprites/zerogxplode.spr", 
-        uint8 scale=10, uint8 alpha=200, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_sprite(Vector pos, const char* sprite="sprites/zerogxplode.spr", 
+        uint8_t scale=10, uint8_t alpha=200, 
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_SPRITE);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(scale);
-        m.WriteByte(alpha);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_SPRITE);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(scale);
+        WRITE_BYTE(alpha);
+        MESSAGE_END();
     }

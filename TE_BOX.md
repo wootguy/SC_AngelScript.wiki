@@ -2,7 +2,7 @@ Draws an axis-aligned box made up of dotted lines.
 
 <img src="te_gifs/te_box.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,7 +44,7 @@ Draws an axis-aligned box made up of dotted lines.
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>life</td>
 
@@ -54,11 +54,11 @@ Draws an axis-aligned box made up of dotted lines.
 
 <tr>
 
-<td>Color</td>
+<td>RGBA</td>
 
 <td>c</td>
 
-<td>Line color</td>
+<td>Line RGBA</td>
 
 </tr>
 
@@ -66,22 +66,22 @@ Draws an axis-aligned box made up of dotted lines.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_box(Vector mins, Vector maxs, uint16 life=16, Color c=PURPLE,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_box(Vector mins, Vector maxs, uint16_t life=16, RGBA c=PURPLE,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BOX);
-        m.WriteCoord(mins.x);
-        m.WriteCoord(mins.y);
-        m.WriteCoord(mins.z);
-        m.WriteCoord(maxs.x);
-        m.WriteCoord(maxs.y);
-        m.WriteCoord(maxs.z);
-        m.WriteShort(life);
-        m.WriteByte(c.r);
-        m.WriteByte(c.g);
-        m.WriteByte(c.b);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BOX);
+        WRITE_COORD(mins.x);
+        WRITE_COORD(mins.y);
+        WRITE_COORD(mins.z);
+        WRITE_COORD(maxs.x);
+        WRITE_COORD(maxs.y);
+        WRITE_COORD(maxs.z);
+        WRITE_SHORT(life);
+        WRITE_BYTE(c.r);
+        WRITE_BYTE(c.g);
+        WRITE_BYTE(c.b);
+        MESSAGE_END();
     }

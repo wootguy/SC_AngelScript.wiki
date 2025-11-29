@@ -2,7 +2,7 @@ A large field of red particles expanding slowly.
 
 <img src="te_gifs/te_lavasplash.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -36,15 +36,15 @@ A large field of red particles expanding slowly.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_lavasplash(Vector pos, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_LAVASPLASH);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_LAVASPLASH);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        MESSAGE_END();
     }

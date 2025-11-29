@@ -2,7 +2,7 @@ A large funnel of sprites and green dots getting sucked into (or pushed out of) 
 
 <img src="te_gifs/te_largefunnel.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ A large funnel of sprites and green dots getting sucked into (or pushed out of) 
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -44,7 +44,7 @@ A large funnel of sprites and green dots getting sucked into (or pushed out of) 
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>flags</td>
 
@@ -56,18 +56,18 @@ A large funnel of sprites and green dots getting sucked into (or pushed out of) 
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_largefunnel(Vector pos, string sprite="sprites/glow01.spr", 
-        uint16 flags=0,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_largefunnel(Vector pos, const char* sprite="sprites/glow01.spr", 
+        uint16_t flags=0,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_LARGEFUNNEL);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteShort(flags);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_LARGEFUNNEL);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_SHORT(flags);
+        MESSAGE_END();
     }

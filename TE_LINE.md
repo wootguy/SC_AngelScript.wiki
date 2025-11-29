@@ -1,8 +1,8 @@
-Draws a dotted line between two points. Colors with green in them don't seem to work very well.
+Draws a dotted line between two points. RGBAs with green in them don't seem to work very well.
 
 <img src="te_gifs/te_line.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,7 +44,7 @@ Draws a dotted line between two points. Colors with green in them don't seem to 
 
 <tr>
 
-<td>uint16</td>
+<td>uint16_t</td>
 
 <td>life</td>
 
@@ -54,11 +54,11 @@ Draws a dotted line between two points. Colors with green in them don't seem to 
 
 <tr>
 
-<td>Color</td>
+<td>RGBA</td>
 
 <td>c</td>
 
-<td>Line color</td>
+<td>Line RGBA</td>
 
 </tr>
 
@@ -66,22 +66,22 @@ Draws a dotted line between two points. Colors with green in them don't seem to 
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_line(Vector start, Vector end, uint16 life=32, Color c=PURPLE,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_line(Vector start, Vector end, uint16_t life=32, RGBA c=PURPLE,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_LINE);
-        m.WriteCoord(start.x);
-        m.WriteCoord(start.y);
-        m.WriteCoord(start.z);
-        m.WriteCoord(end.x);
-        m.WriteCoord(end.y);
-        m.WriteCoord(end.z);
-        m.WriteShort(life);
-        m.WriteByte(c.r);
-        m.WriteByte(c.g);
-        m.WriteByte(c.b);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_LINE);
+        WRITE_COORD(start.x);
+        WRITE_COORD(start.y);
+        WRITE_COORD(start.z);
+        WRITE_COORD(end.x);
+        WRITE_COORD(end.y);
+        WRITE_COORD(end.z);
+        WRITE_SHORT(life);
+        WRITE_BYTE(c.r);
+        WRITE_BYTE(c.g);
+        WRITE_BYTE(c.b);
+        MESSAGE_END();
     }

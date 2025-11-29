@@ -1,6 +1,6 @@
 Kills all beams attached to the target entity.
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -22,7 +22,7 @@ Kills all beams attached to the target entity.
 
 <tr>
 
-<td>CBaseEntity@</td>
+<td>CBaseEntity*</td>
 
 <td>target</td>
 
@@ -34,13 +34,13 @@ Kills all beams attached to the target entity.
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_killbeam(CBaseEntity@ target, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_killbeam(CBaseEntity* target, 
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_KILLBEAM);
-        m.WriteShort(target.entindex());
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_KILLBEAM);
+        WRITE_SHORT(target->entindex());
+        MESSAGE_END();
     }

@@ -2,7 +2,7 @@ Spawns sprites along a line or from a single point. Sprites collide with the wor
 
 <img src="te_gifs/te_spritetrail.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -44,7 +44,7 @@ Spawns sprites along a line or from a single point. Sprites collide with the wor
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -54,7 +54,7 @@ Spawns sprites along a line or from a single point. Sprites collide with the wor
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>count</td>
 
@@ -64,7 +64,7 @@ Spawns sprites along a line or from a single point. Sprites collide with the wor
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -74,7 +74,7 @@ Spawns sprites along a line or from a single point. Sprites collide with the wor
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>scale</td>
 
@@ -84,7 +84,7 @@ Spawns sprites along a line or from a single point. Sprites collide with the wor
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>speed</td>
 
@@ -94,7 +94,7 @@ Spawns sprites along a line or from a single point. Sprites collide with the wor
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>speedNoise</td>
 
@@ -106,26 +106,26 @@ Spawns sprites along a line or from a single point. Sprites collide with the wor
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
     void te_spritetrail(Vector start, Vector end, 
-        string sprite="sprites/hotglow.spr", uint8 count=2, uint8 life=0, 
-        uint8 scale=1, uint8 speed=16, uint8 speedNoise=8,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+        const char* sprite="sprites/hotglow.spr", uint8_t count=2, uint8_t life=0, 
+        uint8_t scale=1, uint8_t speed=16, uint8_t speedNoise=8,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_SPRITETRAIL);
-        m.WriteCoord(start.x);
-        m.WriteCoord(start.y);
-        m.WriteCoord(start.z);
-        m.WriteCoord(end.x);
-        m.WriteCoord(end.y);
-        m.WriteCoord(end.z);
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(count);
-        m.WriteByte(life);
-        m.WriteByte(scale);
-        m.WriteByte(speedNoise);
-        m.WriteByte(speed);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_SPRITETRAIL);
+        WRITE_COORD(start.x);
+        WRITE_COORD(start.y);
+        WRITE_COORD(start.z);
+        WRITE_COORD(end.x);
+        WRITE_COORD(end.y);
+        WRITE_COORD(end.z);
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(count);
+        WRITE_BYTE(life);
+        WRITE_BYTE(scale);
+        WRITE_BYTE(speedNoise);
+        WRITE_BYTE(speed);
+        MESSAGE_END();
     }

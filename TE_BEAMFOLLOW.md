@@ -2,7 +2,7 @@ A beam trail that follows a moving entity. The trail will kill itself if the ent
 
 <img src="te_gifs/te_beamfollow.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -24,7 +24,7 @@ A beam trail that follows a moving entity. The trail will kill itself if the ent
 
 <tr>
 
-<td>CBaseEntity@</td>
+<td>CBaseEntity*</td>
 
 <td>target</td>
 
@@ -34,7 +34,7 @@ A beam trail that follows a moving entity. The trail will kill itself if the ent
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>sprite</td>
 
@@ -44,7 +44,7 @@ A beam trail that follows a moving entity. The trail will kill itself if the ent
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -54,7 +54,7 @@ A beam trail that follows a moving entity. The trail will kill itself if the ent
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>width</td>
 
@@ -64,11 +64,11 @@ A beam trail that follows a moving entity. The trail will kill itself if the ent
 
 <tr>
 
-<td>Color</td>
+<td>RGBA</td>
 
 <td>c</td>
 
-<td>Color and brightness of the beam</td>
+<td>RGBA and brightness of the beam</td>
 
 </tr>
 
@@ -76,21 +76,21 @@ A beam trail that follows a moving entity. The trail will kill itself if the ent
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_trail(CBaseEntity@ target, string sprite="sprites/laserbeam.spr", 
-        uint8 life=100, uint8 width=2, Color c=PURPLE,
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_trail(CBaseEntity* target, const char* sprite="sprites/laserbeam.spr", 
+        uint8_t life=100, uint8_t width=2, RGBA c=PURPLE,
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BEAMFOLLOW);
-        m.WriteShort(target.entindex());
-        m.WriteShort(g_EngineFuncs.ModelIndex(sprite));
-        m.WriteByte(life);
-        m.WriteByte(width);
-        m.WriteByte(c.r);
-        m.WriteByte(c.g);
-        m.WriteByte(c.b);
-        m.WriteByte(c.a);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BEAMFOLLOW);
+        WRITE_SHORT(target->entindex());
+        WRITE_SHORT(MODEL_INDEX(sprite));
+        WRITE_BYTE(life);
+        WRITE_BYTE(width);
+        WRITE_BYTE(c.r);
+        WRITE_BYTE(c.g);
+        WRITE_BYTE(c.b);
+        WRITE_BYTE(c.a);
+        MESSAGE_END();
     }

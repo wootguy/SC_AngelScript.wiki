@@ -2,7 +2,7 @@ Applies a decal to a world surface. Decals are referenced from the .bsp instead 
 
 I've haven't been able to get this working - you can't load just any texture stored in the BSP. I guess it's possible g_EngineFuncs.DecalIndex() is not looking there.
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -34,7 +34,7 @@ I've haven't been able to get this working - you can't load just any texture sto
 
 <tr>
 
-<td>string</td>
+<td>const char*</td>
 
 <td>decal</td>
 
@@ -46,16 +46,16 @@ I've haven't been able to get this working - you can't load just any texture sto
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_bspdecal(Vector pos, string decal="{handi",
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_bspdecal(Vector pos, const char* decal="{handi",
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_BSPDECAL);
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteByte(g_EngineFuncs.DecalIndex(decal));
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_BSPDECAL);
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_BYTE(g_EngineFuncs.DecalIndex(decal));
+        MESSAGE_END();
     }

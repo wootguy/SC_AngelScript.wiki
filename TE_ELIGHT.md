@@ -4,7 +4,7 @@ I can't figure out how to set up the light properly. It just looks like crap no 
 
 <img src="te_gifs/te_elight.gif">
 
-### [](#parameters)Parameters
+## Parameters
 
 <table>
 
@@ -46,17 +46,17 @@ I can't figure out how to set up the light properly. It just looks like crap no 
 
 <tr>
 
-<td>Color</td>
+<td>RGBA</td>
 
 <td>c</td>
 
-<td>Light color</td>
+<td>Light RGBA</td>
 
 </tr>
 
 <tr>
 
-<td>uint8</td>
+<td>uint8_t</td>
 
 <td>life</td>
 
@@ -66,7 +66,7 @@ I can't figure out how to set up the light properly. It just looks like crap no 
 
 <tr>
 
-<td>uint8</td>
+<td>float</td>
 
 <td>decayRate</td>
 
@@ -78,23 +78,23 @@ I can't figure out how to set up the light properly. It just looks like crap no 
 
 </table>
 
-### [](#networkmessage-function)NetworkMessage Function
+## Example Usage
 
-    void te_elight(CBaseEntity@ target, Vector pos, float radius=1024.0f, 
-        Color c=PURPLE, uint8 life=16, float decayRate=2000.0f, 
-        NetworkMessageDest msgType=MSG_BROADCAST, edict_t@ dest=null)
+    void te_elight(CBaseEntity* target, Vector pos, float radius=1024.0f, 
+        RGBA c=PURPLE, uint8_t life=16, float decayRate=2000.0f, 
+        int msgType=MSG_BROADCAST, edict_t* dest=NULL)
     {
-        NetworkMessage m(msgType, NetworkMessages::SVC_TEMPENTITY, dest);
-        m.WriteByte(TE_ELIGHT);
-        m.WriteShort(target.entindex());
-        m.WriteCoord(pos.x);
-        m.WriteCoord(pos.y);
-        m.WriteCoord(pos.z);
-        m.WriteCoord(radius);
-        m.WriteByte(c.r);
-        m.WriteByte(c.g);
-        m.WriteByte(c.b);
-        m.WriteByte(life);
-        m.WriteCoord(decayRate);
-        m.End();
+        MESSAGE_BEGIN(msgType, SVC_TEMPENTITY, dest);
+        WRITE_BYTE(TE_ELIGHT);
+        WRITE_SHORT(target->entindex());
+        WRITE_COORD(pos.x);
+        WRITE_COORD(pos.y);
+        WRITE_COORD(pos.z);
+        WRITE_COORD(radius);
+        WRITE_BYTE(c.r);
+        WRITE_BYTE(c.g);
+        WRITE_BYTE(c.b);
+        WRITE_BYTE(life);
+        WRITE_COORD(decayRate);
+        MESSAGE_END();
     }
